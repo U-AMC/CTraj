@@ -39,6 +39,8 @@ find_package(Sophus)
 find_package(Ceres)
 set(tiny-viewer_DIR  ${CMAKE_SOURCE_DIR}/thirdparty/tiny-viewer-install/lib/cmake/tiny-viewer)
 find_package(tiny-viewer)
+# exported so that ctraj's package config can hint consumers at the same tiny-viewer
+set(tiny-viewer_DIR ${tiny-viewer_DIR} PARENT_SCOPE)
 
 aux_source_directory(${CMAKE_CURRENT_SOURCE_DIR}/src/core CORE_SRC_FILES)
 aux_source_directory(${CMAKE_CURRENT_SOURCE_DIR}/src/factor FACTOR_SRC_FILES)

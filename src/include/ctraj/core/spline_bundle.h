@@ -152,7 +152,7 @@ public:
         return time >= spline.MinTime() + 1E-6 && time < spline.MaxTime() - 1E-6;
     }
 
-    friend ostream &operator<<(ostream &os, const SplineBundle &bundle) {
+    friend std::ostream &operator<<(std::ostream &os, const SplineBundle &bundle) {
         os << "SplineBundle:\n";
         for (const auto &[name, spline] : bundle._so3Splines) {
             os << "'name': " << name << ", 'SplineType::So3Spline', ['st': " << spline.MinTime()

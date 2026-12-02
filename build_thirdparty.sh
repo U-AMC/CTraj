@@ -23,7 +23,9 @@ mkdir ${CTRAJ_ROOT_PATH}/thirdparty/tiny-viewer-build
 # shellcheck disable=SC2164
 cd "${CTRAJ_ROOT_PATH}"/thirdparty/tiny-viewer-build
 
-cmake ../tiny-viewer
+# tiny-viewer renders with Iridescence (koide3/iridescence): it must be findable by CMake, e.g.
+# through CMAKE_PREFIX_PATH or by exporting iridescence_DIR before running this script
+cmake ../tiny-viewer ${iridescence_DIR:+-Diridescence_DIR=${iridescence_DIR}}
 echo current path: $PWD
 echo "-----------------------------"
 echo "start making 'tiny-viewer'..."

@@ -40,9 +40,13 @@
 namespace ns_ctraj {
 
 void Viewer::ShowPoseSequence(const Eigen::aligned_vector<Posed> &posSeq, float size) {
+    // one batch: the new tiny-viewer turns a batch into a single set of drawables
+    std::vector<ns_viewer::Entity::Ptr> coords;
+    coords.reserve(posSeq.size());
     for (const auto &item : posSeq) {
-        AddEntity(ns_viewer::Coordinate::Create(
+        coords.push_back(ns_viewer::Coordinate::Create(
             ns_viewer::Posed(item.so3.matrix(), item.t).cast<float>(), size));
     }
+    AddEntity(coords);
 }
 }  // namespace ns_ctraj
